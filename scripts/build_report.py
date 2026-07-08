@@ -194,6 +194,12 @@ td.ss{font-size:11.6px;color:var(--ink2)}
 .note{font-size:12.5px;color:var(--muted);margin-top:10px}
 footer{padding:30px 0 60px;color:var(--muted);font-size:12.5px}
 .callout{border-left:3px solid var(--blue);padding:2px 0 2px 15px;margin:14px 0;color:var(--ink2);font-size:13.5px}
+.proof{padding:14px 18px;margin:16px 0 4px;display:flex;flex-direction:column;gap:7px}
+.proof a{font-weight:660}
+.proof .plbl{font-weight:700;color:var(--ink)}
+.proof .prun{font-size:12.5px;color:var(--ink2)}
+.proof code{background:color-mix(in srgb,var(--blue) 12%,transparent);padding:1px 6px;border-radius:5px;font-size:11.5px}
+td .blk{font-size:11px;color:var(--muted);margin-top:4px;max-width:26ch;line-height:1.3}
 @media(max-width:760px){
   .tiles{grid-template-columns:repeat(2,1fr)}
   .grid2,.headline,.vgrid,.flow{grid-template-columns:1fr}
@@ -205,7 +211,10 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:12.5px}
 <header><div class="wrap">
   <div class="topbar">
     <div class="brand">Composio · Primary Filter <span>/ app-buildability study</span></div>
-    <button class="themebtn" id="theme">◐ Theme</button>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="themebtn" href="https://github.com/AartiChhabaria/composio-app-research" target="_blank" rel="noopener">Source &amp; agent ↗</a>
+      <button class="themebtn" id="theme">◐ Theme</button>
+    </div>
   </div>
   <div class="eyebrow">Research pipeline + findings + verification</div>
   <h1 style="margin-top:10px">Can we build an agent toolkit for it — today?</h1>
@@ -283,6 +292,10 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:12.5px}
   <h2>The agent that did it</h2>
   <p class="sub" style="max-width:78ch">A schema-forced research loop, fanned out across the 100. Provider-neutral: runs on
   OpenAI's hosted web search or Composio's own web-search tools — same loop, swappable backend.</p>
+  <div class="card proof">
+    <div><span class="plbl">The app →</span> <a href="https://github.com/AartiChhabaria/composio-app-research" target="_blank" rel="noopener">github.com/AartiChhabaria/composio-app-research ↗</a></div>
+    <div class="prun"><b>Run it:</b> <code>pip install -r requirements.txt</code> → <code>python -m research_agent.run research</code> · backend <code>PROVIDER=openai&nbsp;|&nbsp;composio&nbsp;|&nbsp;mock</code> · offline proof <code>python -m tests.smoke</code></div>
+  </div>
   <div class="flow">
     <div class="card node"><div class="st">1 · Research</div><h3>Search → typed finding</h3><p>Per app, the LLM searches vendor docs/pricing/MCP pages, then is <b>forced</b> to emit one schema-validated finding. Bad output is rejected & retried.</p><span class="arr">→</span></div>
     <div class="card node"><div class="st">2 · Fan-out</div><h3>10 category agents</h3><p>One agent per category runs concurrently; 100 findings assembled and schema-checked into <code>results.json</code>.</p><span class="arr">→</span></div>
@@ -323,6 +336,7 @@ const D = JSON.parse(document.getElementById('DATA').textContent);
 const R = D.results, P = D.patterns, V = D.verification;
 const $ = (s,r=document)=>r.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 /* theme toggle */
 (function(){const b=$('#theme');b.onclick=()=>{
@@ -483,7 +497,7 @@ function render(){
       <td class="ss">${ssCell(f.self_serve)}</td>
       <td class="ss tabnum">${apiCell(f)}</td>
       <td>${mcpCell(f.mcp)}</td>
-      <td>${verdictChip(f.buildability.verdict)}</td>
+      <td>${verdictChip(f.buildability.verdict)}${(f.buildability.verdict!=='ready'&&f.buildability.blocker)?`<div class="blk">${esc(f.buildability.blocker)}</div>`:''}</td>
       <td class="ev">${ev?`<a href="${ev}" target="_blank" rel="noopener">docs ↗</a>`:''}</td>`;
     body.append(tr);
   });
