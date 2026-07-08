@@ -1,0 +1,167 @@
+{
+  "catalog_size": 1047,
+  "apps_in_catalog": 54,
+  "apps_net_new": 46,
+  "hits": [
+    "Ahrefs",
+    "Airtable",
+    "Apify",
+    "Asana",
+    "Attio",
+    "Brex",
+    "Bright Data",
+    "ClickUp",
+    "Close",
+    "Cloudflare",
+    "Coda",
+    "DataForSEO",
+    "Datadog",
+    "Devin",
+    "Discord",
+    "Fathom",
+    "Firecrawl",
+    "Freshdesk",
+    "GitHub",
+    "Google Ads",
+    "Gorgias",
+    "Gumroad",
+    "Harvest",
+    "Help Scout",
+    "HubSpot",
+    "Intercom",
+    "Jira",
+    "Klaviyo",
+    "Linear",
+    "LinkedIn Ads",
+    "Mailchimp",
+    "Meta Ads",
+    "Monday.com",
+    "Neo4j",
+    "Notion",
+    "Pipedrive",
+    "Plain",
+    "Pylon",
+    "QuickBooks",
+    "Ramp",
+    "Salesforce",
+    "SendGrid",
+    "Sentry",
+    "Shopify",
+    "Slack",
+    "Snowflake",
+    "Stripe",
+    "Supabase",
+    "Telegram",
+    "Vercel",
+    "WhatsApp Business",
+    "Xero",
+    "Zendesk",
+    "Zoho CRM"
+  ],
+  "misses": [
+    "Aircall",
+    "Amazon Selling Partner",
+    "BigCommerce",
+    "Binance",
+    "Clay",
+    "Consensus",
+    "Copper",
+    "DealCloud",
+    "Ecwid",
+    "Front",
+    "Gladly",
+    "GoHighLevel",
+    "Grain",
+    "Lark",
+    "LiveAgent",
+    "Magento (Adobe Commerce)",
+    "Mermaid CLI",
+    "MongoDB Atlas",
+    "MrScraper",
+    "Netlify",
+    "NotebookLM",
+    "Otter AI",
+    "Paygent Connect",
+    "Pinterest",
+    "PitchBook",
+    "Plaid",
+    "Podio",
+    "Pumble",
+    "Reducto",
+    "SE Ranking",
+    "Salesforce Commerce Cloud",
+    "Sherlock",
+    "Smartsheet",
+    "Squarespace",
+    "Threads",
+    "Twenty",
+    "Twilio",
+    "Vonage",
+    "Waterfall.io",
+    "WooCommerce",
+    "YouTube Transcript",
+    "Zoho Cliq",
+    "fanbasis",
+    "higgsfield",
+    "iPayX",
+    "systeme.io"
+  ],
+  "by_category": {
+    "CRM and Sales": {
+      "in_composio": 6,
+      "total": 10
+    },
+    "Support and Helpdesk": {
+      "in_composio": 7,
+      "total": 10
+    },
+    "Communications and Messaging": {
+      "in_composio": 4,
+      "total": 10
+    },
+    "Marketing, Ads, Email and Social": {
+      "in_composio": 6,
+      "total": 10
+    },
+    "Ecommerce": {
+      "in_composio": 2,
+      "total": 10
+    },
+    "Data, SEO and Scraping": {
+      "in_composio": 5,
+      "total": 10
+    },
+    "Developer, Infra and Data platforms": {
+      "in_composio": 8,
+      "total": 10
+    },
+    "Productivity and Project Management": {
+      "in_composio": 9,
+      "total": 10
+    },
+    "Finance and Fintech": {
+      "in_composio": 5,
+      "total": 10
+    },
+    "AI, Research and Media-native": {
+      "in_composio": 2,
+      "total": 10
+    }
+  },
+  "crossref_verification": {
+    "naive_hits": 55,
+    "false_positives": [
+      "Salesforce Commerce Cloud",
+      "YouTube Transcript",
+      "Zoho Cliq"
+    ],
+    "false_negatives": [
+      "Devin",
+      "Pylon"
+    ],
+    "final_hits": 54
+  },
+  "search_tools_count": 20,
+  "mcp_can_mint": true,
+  "note": "Live Composio v0.17 SDK. Cross-ref itself needed a verification pass: naive name-match had 3 false positives (matched a different product's toolkit) and 2 false negatives (Devin/Pylon exist as *_mcp slugs)."
+}

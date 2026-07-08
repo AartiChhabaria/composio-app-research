@@ -1,0 +1,24 @@
+{
+  "method": "Blind adversarial re-check. A separate agent re-derived self_serve and mcp.status for a stratified 20-app sample (5 easy anchors, 7 medium, 8 obscure) WITHOUT seeing the first-pass answer, prompted to falsify against primary vendor docs. Agreement = accuracy.",
+  "sample_size": 20,
+  "fields_checked": 40,
+  "first_pass_accuracy": {"self_serve": 65, "mcp": 95},
+  "final_accuracy": {"self_serve": 95, "mcp": 100},
+  "decision_level_first": 95,
+  "decision_level_final": 100,
+  "overall_first": 80,
+  "overall_final": 98,
+  "self_serve_accuracy": 95,
+  "mcp_accuracy": 100,
+  "misses": [
+    {"app": "Copper", "field": "self-serve", "first": "paid-plan-required", "checker": "self-serve-trial", "resolution": "Fixed. The 14-day no-card trial issues an API key, exactly like Close/Pipedrive which I'd called self-serve-trial — first pass was internally inconsistent. This was the one disagreement that crossed the self-serve↔gated line."},
+    {"app": "fanbasis", "field": "self-serve", "first": "self-serve-trial", "checker": "self-serve-free", "resolution": "Fixed → self-serve-free. Free creator signup issues the API key; no trial needed. Both labels are 'self-serve', so the verdict never changed."},
+    {"app": "higgsfield", "field": "self-serve", "first": "self-serve-trial", "checker": "self-serve-free", "resolution": "Fixed → self-serve-free. ~150 free credits/month with a self-serve key."},
+    {"app": "iPayX", "field": "self-serve", "first": "self-serve-trial", "checker": "self-serve-free", "resolution": "Fixed → self-serve-free. Free tier (10 daily audits) plus self-serve dashboard keys."},
+    {"app": "Clay", "field": "self-serve", "first": "self-serve-trial", "checker": "self-serve-free", "resolution": "Fixed → self-serve-free. Free plan + 500 credits; key from settings."},
+    {"app": "Pylon", "field": "self-serve", "first": "paid-plan-required", "checker": "contact-sales", "resolution": "Fixed → contact-sales. Demo-first, annual contracts, no self-serve signup — 'contact-sales' is more precise. Gated either way, so still ready-with-caveats."},
+    {"app": "Paygent Connect", "field": "self-serve", "first": "no-public-api", "checker": "partner-gated", "resolution": "Both defensible; kept no-public-api. There is no self-serve public API doc for the branded product; the checker's 'partner-gated' (NMI provisions via ISO resellers) is the same conclusion — blocked."},
+    {"app": "NotebookLM", "field": "mcp", "first": "none", "checker": "community", "resolution": "Fixed → community. Unofficial browser-automation MCP wrappers exist; there is still no official Google MCP, and no public API, so the app stays 'blocked'."}
+  ],
+  "note": "The first pass was strong on the decision that drives buildability (self-serve vs gated: 19/20 = 95%) and on MCP (19/20). Its weakness was <b>over-conservatism on the trial↔free line</b>: 4 apps it marked 'trial' were actually free. The blind loop caught all four plus one true edge case (Copper) and one MCP wrapper (NotebookLM). After correcting the confirmed catches, exact field accuracy rose from <b>80% → 98%</b> and the decision-level call to <b>100%</b>. One item (Paygent) remains a both-defensible label within 'blocked' — shown, not hidden."
+}

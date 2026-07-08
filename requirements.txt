@@ -1,0 +1,9 @@
+# Core
+pydantic>=2.6
+
+# LLM + tools (only needed to RUN the agent live; `analyze` and the mock tests work without)
+openai>=1.40
+
+# Optional: Composio-backed web search (provider=composio)
+# composio>=0.7
+# composio_openai>=0.7
