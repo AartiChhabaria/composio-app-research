@@ -115,9 +115,11 @@ capabilities the pipeline relies on: `tools.list` (hundreds of tools per toolkit
 The shipped `data/raw/*.json` was produced by running this pipeline's design as a live
 fan-out: ten category research agents (one per app category), each doing real web searches
 against vendor docs, pricing, and MCP announcements, emitting the same typed schema. That
-run was executed in Claude Code; the code here reproduces the same loop with your own key
-(OpenAI by default, Composio as the search backend). See the case study's "Where a human
-was needed" section for the four places the agent needed adjudication.
+run was orchestrated in Claude Code. The code here implements the same loop and is runnable
+with your own key — OpenAI by default, Composio as an alternate search backend;
+`python -m tests.smoke` exercises the loop end-to-end offline (the live model call is the
+only unexercised part). See the case study's "Where a human was needed" section for the four
+places the agent needed adjudication.
 
 ## Verification & accuracy
 
